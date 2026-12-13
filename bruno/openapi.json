@@ -219,7 +219,8 @@
         "required": [
           "title",
           "content"
-        ]
+        ],
+        "additionalProperties": false
       },
       "Todo": {
         "type": "object",
@@ -259,7 +260,8 @@
           "isCompleted": {
             "type": "boolean"
           }
-        }
+        },
+        "additionalProperties": false
       }
     }
   }
