@@ -46,7 +46,8 @@
                 "required": [
                   "title",
                   "content"
-                ]
+                ],
+                "additionalProperties": false
               }
             }
           }
@@ -150,7 +151,8 @@
                   "isCompleted": {
                     "type": "boolean"
                   }
-                }
+                },
+                "additionalProperties": false
               }
             }
           }
