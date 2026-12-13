@@ -100,7 +100,10 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991
             }
           }
         ],
@@ -128,7 +131,10 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991
             }
           }
         ],
@@ -181,7 +187,10 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991
             }
           }
         ],

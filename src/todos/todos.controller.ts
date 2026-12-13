@@ -7,9 +7,13 @@ import {
   Patch,
   Post,
 } from '@nestjs/common'
+import { z } from 'zod'
 import { type CreateTodoDto, createTodoSchema } from './dto/create-todo.dto.js'
 import { type UpdateTodoDto, updateTodoSchema } from './dto/update-todo.dto.js'
 import { TodosService } from './todos.service.js'
+
+// path parameters always arrive as strings
+const idSchema = z.coerce.number().int().positive()
 
 @Controller('todos')
 export class TodosController {
@@ -26,20 +30,20 @@ export class TodosController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.todosService.findOne(+id)
+  findOne(@Param('id', { schema: idSchema }) id: number) {
+    return this.todosService.findOne(id)
   }
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', { schema: idSchema }) id: number,
     @Body({ schema: updateTodoSchema }) updateTodoDto: UpdateTodoDto,
   ) {
-    return this.todosService.update(+id, updateTodoDto)
+    return this.todosService.update(id, updateTodoDto)
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.todosService.remove(+id)
+  remove(@Param('id', { schema: idSchema }) id: number) {
+    return this.todosService.remove(id)
   }
 }
