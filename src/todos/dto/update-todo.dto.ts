@@ -1,6 +1,8 @@
-import { PartialType } from '@nestjs/swagger'
-import { CreateTodoDto } from './create-todo.dto.js'
+import { z } from 'zod'
+import { createTodoSchema } from './create-todo.dto.js'
 
-export class UpdateTodoDto extends PartialType(CreateTodoDto) {
-  isCompleted?: boolean
-}
+export const updateTodoSchema = createTodoSchema
+  .partial()
+  .extend({ isCompleted: z.boolean().optional() })
+
+export type UpdateTodoDto = z.infer<typeof updateTodoSchema>

@@ -31,7 +31,22 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTodoDto"
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "title",
+                  "content"
+                ]
               }
             }
           }
@@ -121,7 +136,21 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateTodoDto"
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }
@@ -203,21 +232,6 @@
       }
     },
     "schemas": {
-      "CreateTodoDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "content": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "title",
-          "content"
-        ]
-      },
       "Todo": {
         "type": "object",
         "properties": {
@@ -240,20 +254,6 @@
           "content",
           "isCompleted"
         ]
-      },
-      "UpdateTodoDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "content": {
-            "type": "string"
-          },
-          "isCompleted": {
-            "type": "boolean"
-          }
-        }
       }
     }
   }

@@ -1,22 +1,22 @@
 import {
-  Controller,
-  Get,
-  Post,
   Body,
-  Patch,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
 } from '@nestjs/common'
+import { type CreateTodoDto, createTodoSchema } from './dto/create-todo.dto.js'
+import { type UpdateTodoDto, updateTodoSchema } from './dto/update-todo.dto.js'
 import { TodosService } from './todos.service.js'
-import { CreateTodoDto } from './dto/create-todo.dto.js'
-import { UpdateTodoDto } from './dto/update-todo.dto.js'
 
 @Controller('todos')
 export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
   @Post()
-  create(@Body() createTodoDto: CreateTodoDto) {
+  create(@Body({ schema: createTodoSchema }) createTodoDto: CreateTodoDto) {
     return this.todosService.create(createTodoDto)
   }
 
@@ -31,7 +31,10 @@ export class TodosController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateTodoDto: UpdateTodoDto) {
+  update(
+    @Param('id') id: string,
+    @Body({ schema: updateTodoSchema }) updateTodoDto: UpdateTodoDto,
+  ) {
     return this.todosService.update(+id, updateTodoDto)
   }
 
