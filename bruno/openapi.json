@@ -244,6 +244,12 @@
       "UpdateTodoDto": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
           "isCompleted": {
             "type": "boolean"
           }
