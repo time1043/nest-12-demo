@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { cleanupOpenApiDoc } from 'nestjs-zod'
 import { AppModule } from './app.module.js'
 
 async function bootstrap() {
@@ -16,13 +17,13 @@ async function bootstrap() {
     .addBearerAuth()
     .addTag('todos')
     .build()
-  const documentFactory = () => SwaggerModule.createDocument(app, config)
+  const document = SwaggerModule.createDocument(app, config)
   // // http://localhost:3000/api
   // // http://localhost:3000/api-json
   // SwaggerModule.setup('api', app, documentFactory)
   // http://localhost:3000/swagger
   // http://localhost:3000/swagger/json
-  SwaggerModule.setup('swagger', app, documentFactory, {
+  SwaggerModule.setup('swagger', app, cleanupOpenApiDoc(document), {
     jsonDocumentUrl: 'swagger/json',
   })
 
